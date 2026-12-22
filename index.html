@@ -5,20 +5,54 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Numbers Through Time</title>
 <meta name="description" content="Animated charts that show how the world changes over time, made from free public data">
+<meta name="theme-color" content="#101216">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@400;500&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<div class="top">
+  <a href="index.html"><img src="logo.svg" alt="" width="36" height="36" style="border-radius:50%">Numbers Through Time</a>
+</div>
+
 <main>
-  <h1>Numbers Through Time</h1>
-  <p>Numbers Through Time is a YouTube channel of animated charts that show how the world changes over the years: money, people, health, sport and more. Every chart is built from free public data, such as the World Bank, the United Nations and the US Geological Survey, and each video names its sources.</p>
-  <p><a href="https://www.youtube.com/@NumbersThroughTimeTV">Watch on YouTube</a></p>
+  <section class="hero">
+    <div class="race" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+    <h1>Who was on top, and who caught up</h1>
+    <p class="lede">Animated charts built from free public data, showing how the world changes <em>year by year</em></p>
+    <a class="cta" href="https://www.youtube.com/@NumbersThroughTimeTV">Watch on YouTube</a>
+  </section>
+
+  <h2>When new videos come out</h2>
+  <div class="schedule">
+    <div class="slot"><b>15:00</b><span>Short, every day (UTC)</span></div>
+    <div class="slot"><b>21:00</b><span>Short, every day (UTC)</span></div>
+    <div class="slot"><b>Saturday</b><span>The full story, 8 to 12 minutes</span></div>
+  </div>
+
+  <h2>Where the numbers come from</h2>
+  <p>Every figure comes from a public dataset and is shown as published. Each video names its source on screen.</p>
+  <ul class="sources">
+    <li style="--c: var(--blue)">World Bank: economies, income, internet use</li>
+    <li style="--c: var(--red)">United Nations: population and life expectancy</li>
+    <li style="--c: var(--teal)">US Geological Survey: earthquakes</li>
+    <li style="--c: var(--amber)">SIPRI: military spending</li>
+  </ul>
 
   <h2>About the uploader app</h2>
   <p>"Numbers Through Time Uploader" is a private tool used only by the channel owner. It uses the YouTube API Services to upload the channel's own videos and manage its own playlists. It is not offered to other users.</p>
-  <p><a href="privacy.html">Privacy policy</a></p>
+  <p><a href="privacy.html">Read the privacy policy</a></p>
 
   <h2>Contact</h2>
-  <p><a href="mailto:fadwa.20abdo@gmail.com">fadwa.20abdo@gmail.com</a></p>
+  <p class="email">fadwa.20abdo@gmail.com</p>
 </main>
+
+<footer>
+  <span>Numbers Through Time</span>
+  <a href="https://www.youtube.com/@NumbersThroughTimeTV">YouTube</a>
+  <a href="privacy.html">Privacy policy</a>
+</footer>
 </body>
 </html>

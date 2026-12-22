@@ -1,29 +1,67 @@
+/* Layout: one narrow reading column on the video's charcoal, with the bar chart race as the page's only ornament */
 :root {
-  --bg: #fbfaf7;
-  --text: #1d1d1b;
-  --muted: #6b6a66;
-  --link: #1f5fbf;
+  --bg: #101216;
+  --surface: #171a20;
+  --text: #f2f1ec;
+  --muted: #9a9890;
+  --line: #262a31;
+  --blue: #4e79a7;
+  --red: #e15759;
+  --teal: #76b7b2;
+  --amber: #f1a340;
+  --display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", sans-serif;
+  --body: "Figtree", "Avenir Next", "Segoe UI", sans-serif;
+  color-scheme: dark;
 }
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #161615;
-    --text: #ecebe6;
-    --muted: #a3a19b;
-    --link: #8fb4ff;
-  }
-}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font: 17px/1.65 var(--body);
+  padding-inline: 20px;
 }
-main {
-  max-width: 680px;
-  margin: 0 auto;
-  padding: 48px 16px 64px;
-}
-h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 16px; }
-h2 { font-size: 1.15rem; margin: 32px 0 8px; }
-a { color: var(--link); }
-.meta { color: var(--muted); font-size: 0.9rem; }
+main, .top, footer { max-width: 680px; margin: 0 auto; }
+a { color: var(--amber); text-underline-offset: 3px; }
+a:hover { color: var(--text); }
+a:focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; border-radius: 2px; }
+
+.top { display: flex; align-items: center; gap: 12px; padding-block: 28px 0; }
+.top a { color: var(--text); text-decoration: none; font: 700 1rem/1 var(--display); display: inline-flex; align-items: center; gap: 12px; }
+.top img { width: 36px; height: 36px; border-radius: 50%; flex: none; }
+
+.hero { padding-block: 56px 40px; display: grid; gap: 28px; }
+.race { display: grid; gap: 10px; max-width: 420px; }
+.race span { display: block; height: 18px; border-radius: 3px; transform-origin: left; animation: grow 900ms cubic-bezier(.2, .7, .2, 1) both; }
+.race span:nth-child(1) { width: 100%; background: var(--blue); }
+.race span:nth-child(2) { width: 78%; background: var(--red); animation-delay: 90ms; }
+.race span:nth-child(3) { width: 58%; background: var(--teal); animation-delay: 180ms; }
+.race span:nth-child(4) { width: 39%; background: var(--amber); animation-delay: 270ms; }
+@keyframes grow { from { transform: scaleX(.15); } to { transform: scaleX(1); } }
+@media (prefers-reduced-motion: reduce) { .race span { animation: none; } }
+
+h1 { font: 800 clamp(2.4rem, 7vw, 3.6rem)/1.02 var(--display); letter-spacing: -.02em; margin: 0; text-wrap: balance; }
+.lede { font-size: 1.2rem; color: var(--text); margin: 0; max-width: 34ch; }
+.lede em { font-style: normal; color: var(--amber); }
+h2 { font: 700 1.25rem/1.3 var(--display); margin: 40px 0 8px; text-wrap: balance; }
+p { margin: 0 0 14px; }
+.muted { color: var(--muted); }
+
+.cta { display: inline-flex; align-items: center; gap: 10px; background: var(--text); color: var(--bg); font: 700 1rem/1 var(--display); padding: 14px 20px; border-radius: 999px; text-decoration: none; width: fit-content; }
+.cta:hover { background: var(--amber); color: var(--bg); }
+
+.schedule { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin: 16px 0 8px; }
+.slot { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px; }
+.slot b { display: block; font: 800 1.6rem/1.1 var(--display); font-variant-numeric: tabular-nums; }
+.slot span { display: block; color: var(--muted); font-size: .95rem; line-height: 1.4; margin-top: 4px; }
+
+.sources { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 8px; }
+.sources li { display: grid; grid-template-columns: 10px 1fr; gap: 12px; align-items: baseline; }
+.sources li::before { content: ""; width: 10px; height: 10px; border-radius: 2px; background: var(--c); transform: translateY(1px); }
+
+.meta { color: var(--muted); font-size: .9rem; }
+.email { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: .95rem; user-select: all; }
+
+footer { border-top: 1px solid var(--line); margin-top: 56px; padding-block: 24px 40px; display: flex; flex-wrap: wrap; gap: 8px 24px; color: var(--muted); font-size: .9rem; }
+footer a { color: var(--muted); }
